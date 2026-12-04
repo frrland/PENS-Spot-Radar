@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PENS Spot Radar – Panduan Tempat dan Etika Kampus</title>
+  <meta name="description" content="Panduan memilih tempat nugas, diskusi, dan istirahat di kampus PENS beserta etika ruangnya.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar__isi">
+      <a class="navbar__logo" href="#beranda">PENS Spot Radar</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="navbar__menu">
+          <li><a href="#katalog">Jelajah Spot</a></li>
+          <li><a href="#simulator">Cek Situasi</a></li>
+          <li><a href="#etika">Etika Kampus</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="beranda">
+      <div class="hero__isi">
+        <div class="hero__teks">
+          <h1>Cari tempat nugas di PENS tanpa keliling kampus.</h1>
+          <p>Colokan penuh, kantin yang sedang ramai, dan siang Surabaya yang terik sering baru terasa setelah kita duduk. Radar ini merangkum karakter tiap area kampus, jadi kamu tahu ke mana harus pergi dan kapan.</p>
+          <div class="hero__aksi">
+            <a class="tombol tombol--utama" href="#simulator">Cek situasi sekarang</a>
+            <a class="tombol tombol--tepi" href="#katalog">Lihat semua spot</a>
+          </div>
+        </div>
+
+        <div class="radar" aria-hidden="true">
+          <span class="radar__sapuan"></span>
+          <span class="radar__titik radar__titik--kuning" style="left:59.3%;top:15.2%;--tunda:0.25s"></span>
+          <span class="radar__titik radar__titik--hijau" style="left:60.3%;top:35.3%;--tunda:0.58s"></span>
+          <span class="radar__titik radar__titik--hijau" style="left:75.1%;top:35.5%;--tunda:1.00s"></span>
+          <span class="radar__titik radar__titik--kuning" style="left:67.0%;top:79.4%;--tunda:2.50s"></span>
+          <span class="radar__titik radar__titik--hijau" style="left:36.2%;top:69.7%;--tunda:3.58s"></span>
+          <span class="radar__titik radar__titik--merah" style="left:13.3%;top:40.2%;--tunda:4.75s"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simulator -->
+    <section class="seksi" id="simulator">
+      <div class="wadah">
+        <h2>Cek situasi &amp; etika kampus</h2>
+        <p class="seksi__intro">Pilih waktu kunjungan dan kegiatanmu, lalu lihat tempat yang paling cocok.</p>
+
+        <form class="simulator" action="#">
+          <div class="simulator__kolom">
+            <label for="waktu">Waktu kunjungan</label>
+            <select id="waktu" name="waktu">
+              <option value="pagi">Pagi</option>
+              <option value="siang">Jam makan siang</option>
+              <option value="sore">Sore</option>
+            </select>
+          </div>
+
+          <div class="simulator__kolom">
+            <label for="aktivitas">Kegiatan</label>
+            <select id="aktivitas" name="aktivitas">
+              <option value="nugas">Mengerjakan tugas</option>
+              <option value="diskusi">Diskusi kelompok</option>
+              <option value="santai">Istirahat santai</option>
+            </select>
+          </div>
+
+          <button class="tombol tombol--utama" type="submit" id="btn-rekomendasi">Tampilkan rekomendasi</button>
+        </form>
+
+        <div class="hasil" id="hasil-rekomendasi" aria-live="polite">
+          Pilih waktu dan kegiatan, lalu tekan tombol untuk melihat rekomendasi tempat.
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog spot -->
+    <section class="seksi seksi--katalog" id="katalog">
+      <div class="wadah">
+        <h2>Spot kampus</h2>
+        <p class="seksi__intro">Enam area yang paling sering dipakai mahasiswa, lengkap dengan catatan fasilitas dan etikanya.</p>
+
+        <div class="filter" role="group" aria-label="Filter kategori spot">
+          <button class="filter__btn filter__btn--aktif" type="button" data-filter="semua">Semua</button>
+          <button class="filter__btn" type="button" data-filter="fokus">Fokus Tinggi</button>
+          <button class="filter__btn" type="button" data-filter="santai">Santai &amp; Diskusi</button>
+          <button class="filter__btn" type="button" data-filter="abu">Zona Abu-abu</button>
+          <button class="filter__btn" type="button" data-filter="hindari">Hindari Siang</button>
+        </div>
+        <p class="filter__jumlah" id="jumlah-spot" aria-live="polite"></p>
+
+        <div class="grid">
+          <article class="kartu kartu--hijau" data-kategori="fokus" data-id="perpus-cws-ps2">
+            <span class="badge badge--hijau">Fokus tinggi</span>
+            <h3>Perpustakaan &amp; CWS Gedung PS Lantai 2</h3>
+            <p>Co-working space yang menyatu dengan perpustakaan PS. Ber-AC, tenang, dan colokan lengkap.</p>
+            <ul class="kartu__info">
+              <li>AC tersedia</li>
+              <li>Colokan lengkap</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu--hijau" data-kategori="fokus" data-id="perpus-d3">
+            <span class="badge badge--hijau">Fokus tinggi</span>
+            <h3>Perpustakaan Gedung D3</h3>
+            <p>Salah satu perpustakaan paling populer dan kondusif di lingkungan PENS.</p>
+            <ul class="kartu__info">
+              <li>Suasana tenang</li>
+              <li>Cocok untuk belajar lama</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu--hijau" data-kategori="santai" data-id="cws-ps1">
+            <span class="badge badge--hijau">Santai &amp; diskusi</span>
+            <h3>CWS Gedung PS Lantai 1</h3>
+            <p>Ruang kerja bersama di lantai dasar PS. Fleksibel untuk diskusi kelompok atau menunggu jam kuliah.</p>
+            <ul class="kartu__info">
+              <li>Diskusi kelompok</li>
+              <li>Mudah dijangkau</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu--kuning" data-kategori="abu" data-id="selasar-ps-saw">
+            <span class="badge badge--kuning">Colokan terbatas</span>
+            <h3>Selasar Gedung PS &amp; SAW</h3>
+            <p>Dua gedung kembar sekitar 11 lantai dengan selasar luas untuk santai atau nugas. Bawa power bank.</p>
+            <ul class="kartu__info">
+              <li>Selasar luas</li>
+              <li>Colokan terbatas</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu--kuning" data-kategori="abu" data-id="kantin">
+            <span class="badge badge--kuning">Zona abu-abu</span>
+            <h3>Area Kantin PENS</h3>
+            <p>Pusat kuliner. Saat jam makan siang ramai, membuka laptop untuk nugas dianggap kurang pantas. Saat lengang, masih ditoleransi.</p>
+            <ul class="kartu__info">
+              <li>Ramai saat makan siang</li>
+              <li>Lengang di luar jam makan</li>
+            </ul>
+          </article>
+
+          <article class="kartu kartu--merah" data-kategori="hindari" data-id="taman-parkir">
+            <span class="badge badge--merah">Hindari siang</span>
+            <h3>Taman Terbuka &amp; Area Parkir</h3>
+            <p>Ruang terbuka yang jarang dipakai nugas atau bersantai lama karena Surabaya panas terik di siang hari.</p>
+            <ul class="kartu__info">
+              <li>Tanpa pendingin ruangan</li>
+              <li>Lebih nyaman sore hari</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Etika kampus -->
+    <section class="seksi" id="etika">
+      <div class="wadah">
+        <h2>Etika kampus</h2>
+        <p class="seksi__intro">Aturan yang selama ini lebih sering diketahui dari mulut ke mulut, dikumpulkan di satu tempat per area.</p>
+
+        <div class="etika">
+          <div class="etika__kepala" aria-hidden="true">
+            <span>Area</span>
+            <span>Boleh</span>
+            <span>Sebaiknya jangan</span>
+            <span></span>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>Perpustakaan &amp; CWS Gedung PS Lantai 2</h3>
+              <span class="badge badge--hijau">Fokus tinggi</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Mengerjakan tugas dalam waktu lama</li>
+                <li>Memakai colokan yang tersedia</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Berbicara keras atau berdiskusi ramai</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="perpus-cws-ps2" aria-label="Lihat detail Perpustakaan &amp; CWS Gedung PS Lantai 2">Lihat detail</button>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>Perpustakaan Gedung D3</h3>
+              <span class="badge badge--hijau">Fokus tinggi</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Belajar mandiri dan membaca</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Berbicara keras atau menelepon di dalam ruangan</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="perpus-d3" aria-label="Lihat detail Perpustakaan Gedung D3">Lihat detail</button>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>CWS Gedung PS Lantai 1</h3>
+              <span class="badge badge--hijau">Santai &amp; diskusi</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Berdiskusi kelompok</li>
+                <li>Menunggu jam kuliah</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Memakai banyak meja untuk sedikit orang saat ramai</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="cws-ps1" aria-label="Lihat detail CWS Gedung PS Lantai 1">Lihat detail</button>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>Selasar Gedung PS &amp; SAW</h3>
+              <span class="badge badge--kuning">Colokan terbatas</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Bersantai atau nugas sebentar</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Menguasai colokan terlalu lama</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="selasar-ps-saw" aria-label="Lihat detail Selasar Gedung PS &amp; SAW">Lihat detail</button>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>Area Kantin PENS</h3>
+              <span class="badge badge--kuning">Zona abu-abu</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Bersantai atau nugas saat kantin lengang</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Membuka laptop untuk nugas saat jam makan siang ramai</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="kantin" aria-label="Lihat detail Area Kantin PENS">Lihat detail</button>
+          </div>
+          <div class="etika__baris">
+            <div class="etika__area">
+              <h3>Taman Terbuka &amp; Area Parkir</h3>
+              <span class="badge badge--merah">Hindari siang</span>
+            </div>
+            <div class="etika__kolom etika__kolom--boleh">
+              <p class="etika__label">Boleh</p>
+              <ul>
+                <li>Beristirahat sebentar, terutama sore hari</li>
+              </ul>
+            </div>
+            <div class="etika__kolom etika__kolom--jangan">
+              <p class="etika__label">Sebaiknya jangan</p>
+              <ul>
+                <li>Nugas lama saat siang yang terik</li>
+              </ul>
+            </div>
+            <button class="etika__detail" type="button" data-id="taman-parkir" aria-label="Lihat detail Taman Terbuka &amp; Area Parkir">Lihat detail</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer__isi">
+      <div>
+        <strong>PENS Spot Radar</strong>
+        <p>Tugas akhir mata kuliah Workshop Desain Web, D3 Teknik Informatika.</p>
+      </div>
+      <div>
+        <strong>Etika kampus</strong>
+        <p>Jaga ketenangan di perpustakaan, beri ruang saat kantin ramai, dan bawa kembali sampahmu.</p>
+      </div>
+      <p class="footer__hak">Politeknik Elektronika Negeri Surabaya, 2026. Dibuat oleh Farrel Muhammad Kautsar (3126500010).</p>
+    </div>
+  </footer>
+
+  <!-- Modal detail lokasi -->
+  <dialog class="modal" id="modal-spot" aria-labelledby="modal-judul">
+    <div class="modal__isi">
+      <button class="modal__tutup" type="button" aria-label="Tutup detail">&times;</button>
+      <span id="modal-badge"></span>
+      <h3 id="modal-judul"></h3>
+      <p id="modal-deskripsi"></p>
+      <dl class="modal__detail" id="modal-detail"></dl>
+      <div class="modal__etika">
+        <strong>Catatan etika</strong>
+        <p id="modal-etika"></p>
+      </div>
+      <div class="modal__laporan">
+        <strong>Laporan terbaru</strong>
+        <p id="modal-ringkasan"></p>
+        <ul id="modal-laporan"></ul>
+      </div>
+      <button class="tombol tombol--utama" type="button" id="btn-lapor">Laporkan kondisi</button>
+    </div>
+  </dialog>
+
+  <!-- Form laporan kondisi -->
+  <dialog class="modal" id="modal-lapor" aria-labelledby="lapor-judul">
+    <form class="modal__isi lapor" id="form-lapor" novalidate>
+      <button class="modal__tutup" type="button" aria-label="Tutup form">&times;</button>
+      <h3 id="lapor-judul">Laporkan kondisi</h3>
+      <p id="lapor-spot"></p>
+
+      <fieldset>
+        <legend>Bagaimana kondisinya sekarang?</legend>
+        <div class="lapor__pilihan">
+          <label><input type="radio" name="kondisi" value="sepi"> Sepi</label>
+          <label><input type="radio" name="kondisi" value="ramai"> Ramai</label>
+          <label><input type="radio" name="kondisi" value="colokan"> Colokan penuh</label>
+        </div>
+      </fieldset>
+
+      <div class="lapor__kolom">
+        <label for="catatan">Catatan (opsional)</label>
+        <input type="text" id="catatan" name="catatan" maxlength="80" autocomplete="off" placeholder="Contoh: banyak yang kerja kelompok">
+        <span class="lapor__hitung" id="catatan-hitung">0/80</span>
+      </div>
+
+      <p class="lapor__galat" id="lapor-galat" role="alert"></p>
+      <p class="lapor__info">Laporan tersimpan di browser ini dan hilang setelah 24 jam.</p>
+      <button class="tombol tombol--utama" type="submit">Kirim laporan</button>
+    </form>
+  </dialog>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
